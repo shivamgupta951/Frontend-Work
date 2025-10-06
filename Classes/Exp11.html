@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>India Map Hotspots</title>
+    <style>
+      body {
+        background-color: rgb(43, 40, 35);
+        font-family: Arial, sans-serif;
+      }
+      h1 {
+        color: rgb(47, 40, 28);
+        text-align: center;
+      }
+
+      /* Map Container */
+      .map-container {
+        position: relative;
+        width: 600px;
+        height: 450px;
+        margin: 0 auto;
+      }
+      .map-container img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Hotspot styling */
+      .hotspot {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: red;
+        border: 2px solid white;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .delhi {
+        top: 130px;
+        left: 208px;
+      }
+      .kolkata {
+        top: 208px;
+        left: 385px;
+      }
+      .mumbai {
+        top: 255px;
+        left: 137px;
+      }
+      .chennai {
+        top: 330px;
+        left: 258px;
+      }
+
+      /* Info Section */
+      .info {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* Hide all info by default */
+      .info-section {
+        height: 200px;
+        width: 560px;
+        display: none;
+        border: 5px solid rgb(220, 164, 52);
+      }
+
+      /* Show only the clicked target */
+      .info-section:target {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 style="color: wheat">India Map with Hotspots</h1>
+
+    <div class="map-container">
+      <img src="map.png" alt="India Map" />
+
+      <!-- Hotspot buttons -->
+      <a href="#delhi" class="hotspot delhi" title="Delhi"></a>
+      <a href="#kolkata" class="hotspot kolkata" title="Kolkata"></a>
+      <a href="#mumbai" class="hotspot mumbai" title="Mumbai"></a>
+      <a href="#chennai" class="hotspot chennai" title="Chennai"></a>
+    </div>
+
+    <!-- Info sections -->
+    <div class="info">
+      <div
+        id="delhi"
+        class="info-section"
+        style="background-color: wheat; padding: 20px; padding-top: 10px;"
+      >
+        <h2>Delhi</h2>
+        <p style="color: brown">
+          Delhi, the capital of India, is a vibrant city that blends history
+          with modern life. It is home to famous landmarks such as the Red Fort,
+          India Gate, and Qutub Minar. The city represents a rich cultural mix,
+          with traditions from across the country coming together. Old Delhi is
+          known for its crowded bazaars and delicious street food, while New
+          Delhi features wide roads, government buildings, and embassies. Being
+          the political center, Delhi hosts the Parliament and Rashtrapati
+          Bhavan. It is also a hub for education, business, and tourism,
+          attracting people from all over the world.
+        </p>
+      </div>
+
+      <div
+        id="kolkata"
+        class="info-section"
+        style="background-color: wheat; padding: 20px"
+      >
+        <h2>Kolkata</h2>
+        <p style="color: rgb(161, 33, 33)">
+          Kolkata, often called the "City of Joy," is located in eastern India
+          along the banks of the Hooghly River. It is well known for its
+          colonial architecture, intellectual culture, and festivals like Durga
+          Puja. The city has produced many poets, writers, and artists, earning
+          it the title of India’s cultural capital. Iconic sites include the
+          Howrah Bridge, Victoria Memorial, and Indian Museum. Street food like
+          puchkas and rolls add to its charm. Kolkata is also home to Nobel
+          laureate Rabindranath Tagore and Mother Teresa, making it a city of
+          both historical and spiritual significance.
+        </p>
+      </div>
+
+      <div
+        id="mumbai"
+        class="info-section"
+        style="background-color: wheat; padding: 20px"
+      >
+        <h2>Mumbai</h2>
+        <p style="color: brown">
+          Mumbai, the financial capital of India, is a fast-paced city on the
+          western coast. It is home to the Bombay Stock Exchange, Bollywood film
+          industry, and India’s largest port. Known as the “City of Dreams,” it
+          attracts millions of people who come in search of opportunities.
+          Famous landmarks include the Gateway of India, Marine Drive, and
+          Elephanta Caves. The local trains are the lifeline of the city,
+          connecting people across its vast spread. Mumbai is also famous for
+          its street food such as vada pav and pav bhaji, representing the
+          city’s diverse and lively spirit.
+        </p>
+      </div>
+
+      <div
+        id="chennai"
+        class="info-section"
+        style="background-color: wheat; padding: 20px"
+      >
+        <h2>Chennai</h2>
+        <p style="color: brown">
+          Chennai, the capital of Tamil Nadu, is often called the "Gateway to
+          South India." It is known for its rich traditions, classical dance,
+          Carnatic music, and ancient temples. Marina Beach, one of the longest
+          beaches in the world, is a major attraction. The city is also an
+          important center for IT, automobile, and healthcare industries.
+          Chennai is famous for its South Indian food like dosa, idli, and
+          filter coffee. With a mix of history and modernity, it is home to the
+          Kapaleeshwarar Temple, Fort St. George, and vibrant cultural festivals
+          that attract visitors from all over the country.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
