@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Number to Words (0-999)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      body {
+        font-family: system-ui, Arial;
+        padding: 24px;
+        max-width: 600px;
+        margin: auto;
+        background-color: wheat;
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+        font-weight: 600;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        font-size: 16px;
+        margin-top: 6px;
+        box-sizing: border-box;
+      }
+      button {
+        margin-top: 12px;
+        padding: 8px 14px;
+        font-size: 16px;
+      }
+      .note {
+        margin-top: 10px;
+        color: #444;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Number → Words (0–999)</h2>
+
+    <label for="num">Enter a number (0–999):</label>
+    <input id="num" type="text" placeholder="e.g. 425" />
+
+    <button id="convert">Convert to words</button>
+    <button id="clear" type="button">Clear</button>
+
+    <label for="words">Result:</label>
+    <input id="words" type="text" readonly />
+
+    <div class="note">
+      If input is not numeric you'll see "not a number". If outside 0–999 you'll
+      see "out of range".
+    </div>
+
+    <script>
+      // Convert integer 0-999 to English words
+      function numberToWords(n) {
+        const ones = [
+          "zero",
+          "one",
+          "two",
+          "three",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine",
+        ];
+        const teens = [
+          "ten",
+          "eleven",
+          "twelve",
+          "thirteen",
+          "fourteen",
+          "fifteen",
+          "sixteen",
+          "seventeen",
+          "eighteen",
+          "nineteen",
+        ];
+        const tens = [
+          "",
+          "",
+          "twenty",
+          "thirty",
+          "forty",
+          "fifty",
+          "sixty",
+          "seventy",
+          "eighty",
+          "ninety",
+        ];
+
+        if (n < 10) return ones[n];
+        if (n < 20) return teens[n - 10];
+
+        if (n < 100) {
+          const t = Math.floor(n / 10);
+          const o = n % 10;
+          return o === 0 ? tens[t] : tens[t] + "-" + ones[o];
+        }
+
+        // 100-999
+        const h = Math.floor(n / 100);
+        const rem = n % 100;
+        if (rem === 0) {
+          return ones[h] + " hundred";
+        } else {
+          // combine "X hundred Y"
+          let remWords;
+          if (rem < 10) remWords = ones[rem];
+          else if (rem < 20) remWords = teens[rem - 10];
+          else {
+            const t = Math.floor(rem / 10);
+            const o = rem % 10;
+            remWords = o === 0 ? tens[t] : tens[t] + "-" + ones[o];
+          }
+          return ones[h] + " hundred " + remWords;
+        }
+      }
+
+      // UI logic
+      const numInput = document.getElementById("num");
+      const out = document.getElementById("words");
+      const convertBtn = document.getElementById("convert");
+      const clearBtn = document.getElementById("clear");
+
+      convertBtn.addEventListener("click", () => {
+        const raw = numInput.value.trim();
+        // check numeric: allow leading +/-, but we treat only integers
+        if (raw === "") {
+          out.value = "not a number";
+          return;
+        }
+
+        // Reject decimals or non-integers:
+        if (!/^-?\d+$/.test(raw)) {
+          out.value = "not a number";
+          return;
+        }
+
+        const num = Number(raw);
+
+        if (!Number.isFinite(num)) {
+          out.value = "not a number";
+          return;
+        }
+
+        if (num < 0 || num > 999) {
+          out.value = "out of range";
+          return;
+        }
+
+        // convert and show
+        out.value = numberToWords(num);
+      });
+
+      clearBtn.addEventListener("click", () => {
+        numInput.value = "";
+        out.value = "";
+        numInput.focus();
+      });
+
+      // allow pressing Enter in the input to convert
+      numInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          convertBtn.click();
+        }
+      });
+    </script>
+  </body>
+</html>
